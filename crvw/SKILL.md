@@ -445,6 +445,13 @@ Cuando el usuario pida empezar o pasar al siguiente:
   indicá en qué resolución se ve y pegá el link de esa resolución para
   comparar el diseño con lo que se renderiza.
 - Esperá a que el usuario responda.
+- Si después de dar los pasos hubo idas y vueltas sobre el hallazgo
+  (preguntas, dudas, contexto nuevo, resultados parciales de la prueba) y
+  los pasos quedaron arriba en la conversación, agregá a la línea de atajos
+  `repetir pasos #N`. Al elegirla, volvé a mostrar los pasos de reproducción
+  completos del hallazgo #N, **actualizados** con lo que surgió en el
+  intercambio (precondiciones nuevas, pasos ya hechos marcados como tales,
+  qué falta probar) y cerrá con la línea de atajos de la reproducción.
 
 ### b) Fix
 Cuando el usuario pida aplicar los cambios:
@@ -577,7 +584,7 @@ numerados, **uno debajo del otro**, dentro de un bloque de código y sin título
 para que el usuario responda escribiendo solo el número. No uses
 `AskUserQuestion`: ocupa demasiado espacio en pantalla.
 
-Formato (de 2 a 5 opciones numeradas, acciones de 1 a 3 palabras, y siempre
+Formato (de 2 a 6 opciones numeradas, acciones de 1 a 3 palabras, y siempre
 `0. revisar actualizaciones` al final, en cualquier fase y aunque ya hayamos terminado):
 
 ```
@@ -606,6 +613,10 @@ responder, mostralos siempre en el bloque de código de arriba. Según la fase:
   (en este paso `0` es la única excepción a `0 revisar actualizaciones`)
 - Tras la review: `→ 1 arrancar #1 · 2 solo bugs · 3 detalle #N · 4 descartar #N · 5 figma · 0 revisar actualizaciones`
 - Tras la reproducción: `→ 1 aplicar fix · 2 no reproduce · 3 saltear · 4 explicar más · 5 descartar · 0 revisar actualizaciones`
+- Tras un intercambio que dejó los pasos arriba (preguntas, contexto,
+  resultados de la prueba): la línea que corresponda a ese momento, con
+  `repetir pasos #N` agregado como última opción numerada (por ejemplo
+  `→ 1 aplicar fix · 2 no reproduce · 3 saltear · 4 explicar más · 5 descartar · 6 repetir pasos #3 · 0 revisar actualizaciones`)
 - Tras el fix: `→ 1 deshacé, ya reporté · 2 ya deshice, siguiente · 3 comentario PR · 4 ajustar fix · 0 revisar actualizaciones`
 - Con conflictos sin resolver: `→ 1 ya resolví · 2 ver conflictos · 0 revisar actualizaciones`
 - Tras revisar actualizaciones: `→ 1 arrancar #N · 2 detalle #N · 3 probar fix #N · 4 terminamos · 0 revisar actualizaciones`
