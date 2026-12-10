@@ -36,7 +36,7 @@ Genera la descripción de la PR en un bloque markdown listo para copiar, con est
 
 Los dos parámetros son opcionales:
 - `rama-base`: rama contra la que se compara. Por defecto, `dev`.
-- `links de Figma`: si se pasan, se referencian en Description y en Test Steps.
+- `links de Figma`: se referencian en Description y en Test Steps. No hace falta pasarlos si ya están en la conversación (por ejemplo, después de `/crvw`).
 
 ```text
 /pr-descr                                   # descripción contra dev
